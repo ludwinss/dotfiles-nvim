@@ -22,6 +22,7 @@ vim.opt.autoindent = true
 vim.opt.smartindent = true
 vim.opt.wrap = false
 vim.opt.showtabline = 0
+vim.opt.splitbelow = true
 
 -- Pliegues estructurales para JSON y el resto de lenguajes con Treesitter.
 vim.opt.foldmethod = "expr"

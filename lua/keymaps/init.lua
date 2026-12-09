@@ -539,7 +539,7 @@ function M.telescope()
 				vim.notify("No hay cliente LSP en este buffer", vim.log.levels.WARN)
 				return
 			end
-			require("telescope.builtin").lsp_definitions()
+			require("telescope.builtin").lsp_definitions({ jump_type = "split" })
 		end,
 		vim.tbl_extend("force", default_opts, {
 			desc = "Definiciones LSP",
