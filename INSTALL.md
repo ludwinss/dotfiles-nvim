@@ -15,7 +15,7 @@ Este entorno de configuración está basado en Neovim + Mason + Treesitter, y ut
 
 | Herramienta         | Usada para...                         |
 |---------------------|----------------------------------------|
-| Neovim ≥ 0.10       | Editor principal                       |
+| Neovim ≥ 0.12       | Editor principal                       |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) | Búsqueda rápida (Telescope, etc.)     |
 | [fd](https://github.com/sharkdp/fd)           | Alternativa rápida a `find`           |
 | [rustup](https://rustup.rs)                  | Para herramientas escritas en Rust     |

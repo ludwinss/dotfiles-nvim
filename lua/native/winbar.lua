@@ -95,13 +95,25 @@ function M.set_winbar(force)
     vim.opt_local.winbar = M.get_winbar()
 end
 
-vim.api.nvim_create_autocmd(
-    { "BufModifiedSet", "BufWinEnter", "BufFilePost", "BufWritePost", "WinEnter" },
-    {
-        callback = function()
-            require("native.winbar").set_winbar()
-        end,
-    }
-)
+local function refresh_winbar()
+    M.set_winbar()
+end
+
+vim.api.nvim_create_autocmd({
+    "BufWinEnter",
+    "BufFilePost",
+    "BufWritePost",
+    "WinEnter",
+    "TextChanged",
+    "TextChangedI",
+    "TextChangedP",
+}, {
+    callback = refresh_winbar,
+})
+
+vim.api.nvim_create_autocmd("OptionSet", {
+    pattern = { "modified", "modifiable" },
+    callback = refresh_winbar,
+})
 
 return M

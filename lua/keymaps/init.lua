@@ -390,7 +390,7 @@ function M.telescope()
 		n,
 		"fj",
 		function()
-			require("telescope.builtin").jumplist({ cwd = vim.loop.cwd() })
+			require("telescope.builtin").jumplist({ cwd = vim.uv.cwd() })
 		end,
 		vim.tbl_extend("force", default_opts, {
 			desc = "Ver jumplist",

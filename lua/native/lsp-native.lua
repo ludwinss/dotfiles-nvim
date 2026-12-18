@@ -65,11 +65,21 @@ function M.open_diagnostics_float()
 	vim.diagnostic.open_float(float_options)
 end
 
+local function open_jump_float(diagnostic, bufnr)
+	if diagnostic then
+		vim.diagnostic.open_float(vim.tbl_extend("force", float_options, {
+			bufnr = bufnr,
+			scope = "cursor",
+			focus = false,
+		}))
+	end
+end
+
 function M.next_error()
-	vim.diagnostic.goto_next({
+	vim.diagnostic.jump({
 		count = 1,
 		severity = vim.diagnostic.severity.ERROR,
-		float = float_options,
+		on_jump = open_jump_float,
 	})
 end
 
@@ -77,21 +87,21 @@ function M.prev_error()
 	vim.diagnostic.jump({
 		count = -1,
 		severity = vim.diagnostic.severity.ERROR,
-		float = float_options,
+		on_jump = open_jump_float,
 	})
 end
 
 function M.next_diag()
 	vim.diagnostic.jump({
 		count = 1,
-		float = float_options,
+		on_jump = open_jump_float,
 	})
 end
 
 function M.prev_diag()
 	vim.diagnostic.jump({
 		count = -1,
-		float = float_options,
+		on_jump = open_jump_float,
 	})
 end
 
@@ -118,15 +128,16 @@ end
 -- incluso dentro de template strings. Solo se permite con el autoformato activo y si
 -- conform no tiene formateador para el buffer (prettier & co. ya lo hacen bien).
 local trim_group = vim.api.nvim_create_augroup("EditorconfigTrimWhitespace", { clear = true })
+local buffer_option = vim.fn.has("nvim-0.13") == 1 and "buf" or "buffer"
 require("editorconfig").properties.trim_trailing_whitespace = function(bufnr, val)
-	vim.api.nvim_clear_autocmds({ group = trim_group, buffer = bufnr })
+	vim.api.nvim_clear_autocmds({ group = trim_group, [buffer_option] = bufnr })
 	if val ~= "true" then
 		return
 	end
 
 	vim.api.nvim_create_autocmd("BufWritePre", {
 		group = trim_group,
-		buffer = bufnr,
+		[buffer_option] = bufnr,
 		callback = function()
 			if vim.g.disable_autoformat or #require("conform").list_formatters(bufnr) > 0 then
 				return

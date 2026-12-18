@@ -268,9 +268,9 @@ return {
 	{
 		"mfussenegger/nvim-dap",
 		dependencies = {
-			"nvim-neotest/nvim-nio",
 			{
 				"rcarriga/nvim-dap-ui",
+				dependencies = { "nvim-neotest/nvim-nio" },
 				config = function()
 					require("plugins.ui.dapui-nvim")
 				end,
